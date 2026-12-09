@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thế Giới Nhỏ Của Bé Yêu 🍼✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="pastel">
+  <!-- Soft Drifting Pastel Aurora Orbs -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-orb orb-1"></span>
+    <span class="aurora-orb orb-2"></span>
+    <span class="aurora-orb orb-3"></span>
+  </div>
+
+  <!-- Background Canvas (Đom đóm ánh sáng, sao, bong bóng mềm) & FX Canvas (Bụi tiên & pháo sao) -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Balloons & Soap Bubbles Layer -->
+  <div id="skyLayer" class="sky-layer" aria-hidden="true"></div>
+
+  <!-- Bé Tiên Sao Nhỏ bay theo chuột -->
+  <div id="fairyFollower" class="fairy-follower active" aria-hidden="true">
+    <div class="fairy-bob">
+      <div class="fairy-aura"></div>
+      <svg class="fairy-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="babyFairyGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff8c4" stop-opacity="0.95"/>
+            <stop offset="60%" stop-color="#ffd4e8" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#ffd4e8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="babyWingGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#dff3ff" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#ffe2f2" stop-opacity="0.72"/>
+          </linearGradient>
+        </defs>
+        <!-- Tiny Angel Halo -->
+        <ellipse cx="41" cy="15" rx="9" ry="3" fill="none" stroke="#ffe082" stroke-width="2" opacity="0.95"/>
+        <!-- Fluttering Wings -->
+        <g class="fairy-wing wing-back">
+          <path d="M35 39 C17 19, 6 28, 16 42 C21 48, 30 46, 35 42 Z" fill="url(#babyWingGrad)" stroke="#fff" stroke-width="0.9"/>
+          <path d="M35 43 C20 46, 15 57, 25 59 C31 60, 35 51, 36 45 Z" fill="url(#babyWingGrad)" stroke="#fff" stroke-width="0.8"/>
+        </g>
+        <g class="fairy-wing wing-front">
+          <path d="M37 38 C23 15, 11 22, 19 37 C24 44, 32 44, 37 41 Z" fill="url(#babyWingGrad)" stroke="#fff" stroke-width="1"/>
+          <path d="M37 43 C25 47, 21 58, 30 60 C35 61, 37 51, 38 45 Z" fill="url(#babyWingGrad)" stroke="#fff" stroke-width="0.8"/>
+        </g>
+        <!-- Cute Chubby Baby Angel Head -->
+        <circle cx="41" cy="28" r="8.2" fill="#ffe8dc"/>
+        <!-- Cute Curl of Hair -->
+        <path d="M37 21 Q41 16 45 21" fill="none" stroke="#d9a066" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Rosy Cheeks & Eyes -->
+        <circle cx="44" cy="27.5" r="1.2" fill="#5b3c4d"/>
+        <ellipse cx="43.8" cy="30" rx="2.1" ry="1.1" fill="#ff9eb8" opacity="0.75"/>
+        <!-- Pastel Baby Onesie / Dress -->
+        <path d="M35 36 Q41 34 47 36 L51 52 Q41 58 31 52 Z" fill="#a8dcff"/>
+        <circle cx="41" cy="44" r="3" fill="#fff7b2"/>
+        <!-- Little Wand with Glowing Star -->
+        <path d="M46 39 L56 34" stroke="#ffe8dc" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="55" y1="35" x2="66" y2="23" stroke="#fff2b2" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="67" cy="22" r="9" fill="url(#babyFairyGlow)"/>
+        <path class="wand-star" d="M67 16 L68.8 20.3 L73 22 L68.8 23.7 L67 28 L65.2 23.7 L61 22 L65.2 20.3 Z" fill="#ffe066"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Màn hình mở đầu: Thiệp Chào Mừng Bé Yêu -->
+  <div id="welcomeOverlay" class="welcome-overlay">
+    <div class="welcome-stage">
+      <p class="welcome-kicker">✨ Một món quà nhỏ lung linh dành tặng <span data-sister-name>Chị Yêu</span> & <span data-baby-name>Bé Yêu</span> ✨</p>
+      <div id="giftCard" class="gift-card" role="button" tabindex="0" aria-label="Mở thiệp chào mừng bé yêu">
+        <div class="gift-icon-big">🍼✨🧸</div>
+        <h2 id="openingTitle">Gửi Chị Yêu & Thiên Thần Nhỏ 💛</h2>
+        <p id="openingBody"></p>
+        <button id="enterBabySiteBtn" class="btn btn-primary btn-glow" type="button">
+          Mở thế giới lung linh của bé ✨
+        </button>
+      </div>
+      <p class="welcome-subhint">Bấm nút trên để bật nhạc ru bé siêu dễ thương & khám phá nhé!</p>
+    </div>
+  </div>
+
+  <!-- Thanh điều khiển nổi góc trên phải -->
+  <nav class="floating-controls" aria-label="Điều khiển hiệu ứng">
+    <button id="fairyToggle" class="icon-pill active" type="button" title="Bật/tắt bé thiên thần bay theo chuột">
+      <span class="pill-icon">👼</span>
+      <span class="pill-label">Thiên thần</span>
+    </button>
+    <button id="bubbleBurstBtn" class="icon-pill" type="button" title="Thổi bong bóng xà phòng cho bé">
+      <span class="pill-icon">🫧</span>
+      <span class="pill-label">Bong bóng</span>
+    </button>
+    <button id="themeToggle" class="icon-pill" type="button" title="Đổi chế độ Ban ngày / Giờ đi ngủ">
+      <span class="pill-icon" id="themeIcon">🌙</span>
+      <span class="pill-label" id="themeLabel">Giờ ngủ</span>
+    </button>
+    <button id="sparkleShowBtn" class="icon-pill" type="button" title="Bắn pháo sao lung linh">
+      <span class="pill-icon">✨</span>
+      <span class="pill-label">Lung linh</span>
+    </button>
+  </nav>
+
+  <!-- Nội dung chính -->
+  <main class="container">
+    <!-- HERO SECTION -->
+    <header class="hero card glass-card reveal">
+      <div class="hero-badge">🍼 Thế giới nhỏ của <span data-baby-name>Thiên Thần Nhỏ</span></div>
+      <h1 class="hero-title">
+        Chào mừng <span class="script-accent" data-baby-name>Thiên Thần Nhỏ</span>! 🌈
+      </h1>
+      <p class="typing-box">
+        <span id="typingText"></span><span class="cursor">|</span>
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-chip">
+          <span class="stat-emoji">🎂</span>
+          <div>
+            <strong id="babyAgeText">0 ngày</strong>
+            <small>từ ngày bé chào đời</small>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-emoji">📸</span>
+          <div>
+            <strong id="photoCountStat">0</strong>
+            <small>khoảnh khắc của bé</small>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-emoji">🫧</span>
+          <div>
+            <strong id="bubblePoppedStat">0</strong>
+            <small>bong bóng đã bóp</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Máy đo độ cưng xỉu của bé -->
+      <div class="cuteness-meter">
+        <div class="meter-header">
+          <span>🧸 Máy đo độ cưng xỉu của bé hôm nay</span>
+          <strong id="meterValue">100% Cưng lắm!</strong>
+        </div>
+        <div class="meter-track">
+          <div id="meterFill" class="meter-fill" style="width: 38%"></div>
+        </div>
+        <button id="boostCutenessBtn" class="btn btn-primary" type="button">
+          Bấm để nựng má bé & đo thêm độ cưng 💛
+        </button>
+      </div>
+    </header>
+
+    <!-- SECTION 1: ALBUM ẢNH BÉ YÊU (TỐI ƯU CHO RẤT NHIỀU ẢNH!) -->
+    <section class="section card glass-card reveal" id="gallerySection">
+      <div class="section-head">
+        <span class="section-kicker">📸 Album Kỷ Niệm Của Bé</span>
+        <h2>Bộ Sưu Tập Khoảnh Khắc Đáng Yêu</h2>
+        <p>Hỗ trợ thật nhiều ảnh — chọn bộ lọc hoặc đổi hiệu ứng xem ảnh bên dưới nhé!</p>
+      </div>
+
+      <!-- Bộ lọc danh mục ảnh -->
+      <div id="tagFilterBar" class="tag-filter-bar" role="tablist" aria-label="Lọc ảnh theo chủ đề"></div>
+
+      <!-- Chuyển 4 chế độ hiệu ứng ảnh -->
+      <div class="mode-switcher" role="tablist" aria-label="Chọn hiệu ứng hiển thị ảnh">
+        <button class="mode-btn active" data-mode="polaroid" type="button">📷 Album Polaroid</button>
+        <button class="mode-btn" data-mode="slideshow" type="button">🎬 Trình Chiếu Lung Linh</button>
+        <button class="mode-btn" data-mode="flip" type="button">🃏 Lật Thẻ Kỷ Niệm</button>
+        <button class="mode-btn" data-mode="carousel" type="button">🎡 Vòng Quay 3D</button>
+      </div>
+
+      <!-- Chế độ 1 & 3: Grid Polaroid / Lật Thẻ (có phân trang mượt cho nhiều ảnh) -->
+      <div id="galleryGrid" class="gallery-grid mode-polaroid"></div>
+      <div id="loadMoreWrap" class="load-more-wrap hidden">
+        <button id="loadMoreBtn" class="btn btn-soft" type="button">✨ Xem thêm ảnh của bé</button>
+      </div>
+
+      <!-- Chế độ 2: Trình Chiếu Tự Động (tuyệt vời khi có 20-50+ ảnh!) -->
+      <div id="slideshowWrap" class="slideshow-wrap hidden">
+        <div class="slideshow-stage">
+          <img id="slideMainImg" src="" alt="" />
+          <div class="slide-caption-overlay">
+            <h4 id="slideTitle"></h4>
+            <p id="slideCaption"></p>
+          </div>
+          <button id="slidePrevBtn" class="slide-nav prev" type="button" aria-label="Ảnh trước">‹</button>
+          <button id="slideNextBtn" class="slide-nav next" type="button" aria-label="Ảnh sau">›</button>
+        </div>
+        <div class="slideshow-controls">
+          <span id="slideCounter" class="slide-counter">1 / 4</span>
+          <button id="slidePlayToggle" class="btn btn-primary" type="button">⏸️ Tạm dừng chiếu</button>
+          <button id="slideLightboxBtn" class="btn btn-soft" type="button">🔍 Xem phóng to</button>
+        </div>
+        <div id="slideThumbs" class="slide-thumbs"></div>
+      </div>
+
+      <!-- Chế độ 4: Vòng Quay 3D -->
+      <div id="carouselWrap" class="carousel-wrap hidden">
+        <div class="carousel-scene">
+          <div id="carouselRing" class="carousel-ring"></div>
+        </div>
+        <div class="carousel-controls">
+          <button id="prevSlideBtn" class="btn btn-soft" type="button">⬅️ Ảnh trước</button>
+          <button id="autoSpinBtn" class="btn btn-soft" type="button">⏸️ Dừng xoay</button>
+          <button id="shuffleRingBtn" class="btn btn-soft hidden" type="button">🔀 Đổi bộ ảnh 3D</button>
+          <button id="nextSlideBtn" class="btn btn-soft" type="button">Ảnh sau ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CỘT MỐC ĐẦU ĐỜI CỦA BÉ -->
+    <section class="section card glass-card reveal" id="milestoneSection">
+      <div class="section-head">
+        <span class="section-kicker">🌟 Nhật Ký Lớn Khôn</span>
+        <h2>Những Cột Mốc Ngọt Ngào Đầu Đời</h2>
+        <p>Mỗi ngày trôi qua là một điều kỳ diệu nhỏ cùng bé yêu!</p>
+      </div>
+      <div id="milestoneGrid" class="milestone-grid"></div>
+    </section>
+
+    <!-- SECTION 3: HŨ LỜI CHÚC & KHEN BÉ YÊU -->
+    <section class="section card glass-card reveal" id="jarSection">
+      <div class="section-head">
+        <span class="section-kicker">🧸 Hũ Lời Chúc Bình An</span>
+        <h2>Rút Một Lời Chúc Gửi Chị & Bé Yêu</h2>
+        <p>Mỗi lần chạm vào chiếc hũ gấu bông, một lời chúc ngọt ngào sẽ bay ra!</p>
+      </div>
+
+      <div class="jar-layout">
+        <div class="jar-stage">
+          <button id="blessingJar" class="love-jar" type="button" aria-label="Rút lời chúc cho bé">
+            <div class="jar-lid"></div>
+            <div class="jar-body">
+              <div class="jar-hearts">
+                <span>🍼</span><span>⭐</span><span>🧸</span><span>🌈</span><span>💛</span>
+              </div>
+              <span class="jar-label">Chạm mở chúc!</span>
+            </div>
+          </button>
+          <p class="jar-tip">Rút đủ <strong id="unlockTarget">5</strong> lời chúc để mở quà bí mật 🎁</p>
+        </div>
+
+        <div class="note-display-wrap">
+          <div id="noteCard" class="note-card">
+            <span id="noteTag" class="note-tag">Sẵn sàng</span>
+            <p id="noteText" class="note-text">
+              Chạm vào chiếc hũ bên cạnh để nhận lời chúc thật dễ thương dành cho chị và bé yêu nhé 🍼✨
+            </p>
+            <div class="note-footer">
+              <span class="note-from">— Gửi từ <span data-sender-name>Cậu / Em của chị</span> 💛</span>
+            </div>
+          </div>
+
+          <div class="jar-actions">
+            <button id="drawNoteBtn" class="btn btn-primary" type="button">✨ Rút lời chúc mới</button>
+            <button id="secretGiftBtn" class="btn btn-secret hidden" type="button">🎁 Mở Quà Bí Mật!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THỔI BONG BÓNG CHƠI CÙNG BÉ & THẢ BÓNG BAY LỜI CHÚC -->
+    <section class="section dual-grid reveal">
+      <div class="card glass-card mini-panel">
+        <span class="section-kicker">🫧 Góc Chơi Bong Bóng</span>
+        <h3>Thổi Bong Bóng Xà Phòng Cho Bé</h3>
+        <p>Bấm nút bên dưới để thổi bong bóng lung linh, rồi chạm vào từng quả bong bóng để nghe tiếng "bốp!" vui tai nhé!</p>
+        <div class="hug-stage">
+          <div class="hug-avatar">🫧👶🧸</div>
+          <p id="bubbleMsg" class="hug-message">Bấm để thổi một cơn mưa bong bóng pastel nào!</p>
+        </div>
+        <button id="blowBubblesBtn" class="btn btn-primary" type="button">🫧 Thổi bong bóng ngay!</button>
+      </div>
+
+      <div class="card glass-card mini-panel">
+        <span class="section-kicker">🎈 Bóng Bay Ước Nguyện</span>
+        <h3>Thả Lời Chúc Lên Bầu Trời</h3>
+        <p>Viết một lời chúc gửi tới chị & bé rồi thả bóng bay bay lên trời nhé!</p>
+        <form id="balloonForm" class="lantern-form">
+          <input
+            id="balloonInput"
+            type="text"
+            maxlength="60"
+            placeholder="Ví dụ: Chúc bé hay ăn chóng lớn, ngủ ngoan..."
+            autocomplete="off"
+          />
+          <button class="btn btn-primary" type="submit">🎈 Thả bóng bay lời chúc</button>
+        </form>
+        <div class="quick-wishes">
+          <button class="chip-btn" type="button" data-wish="Hay ăn chóng lớn 🍼">Hay ăn chóng lớn 🍼</button>
+          <button class="chip-btn" type="button" data-wish="Ngủ thật ngoan nhé 🌙">Ngủ thật ngoan 🌙</button>
+          <button class="chip-btn" type="button" data-wish="Thương chị & bé thật nhiều 💛">Thương hai mẹ con 💛</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with 💛 by <span data-sender-name>Em của chị</span> — dành tặng riêng cho <span data-sister-name>Chị Yêu</span> & <span data-baby-name>Bé Yêu</span> ✨</p>
+    </footer>
+  </main>
+
+  <!-- Thanh Hộp Nhạc Dễ Thương Nổi Góc Dưới -->
+  <aside id="musicDock" class="music-dock" aria-label="Hộp nhạc dễ thương cho bé">
+    <button id="dockPlayBtn" class="dock-play-btn" type="button" title="Bật / Tạm dừng nhạc ru bé">▶</button>
+    <div class="dock-info">
+      <div class="dock-title" id="dockSongTitle">🌟 Ngôi Sao Nhỏ Lấp Lánh</div>
+      <div class="dock-sub">
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="dockStatus">Chạm để mở hộp nhạc cho bé</span>
+      </div>
+    </div>
+    <button id="nextMelodyBtn" class="dock-mini-btn" type="button" title="Đổi giai điệu dễ thương khác">🎵</button>
+  </aside>
+
+  <!-- Modal Lightbox Xem Ảnh Lớn (có mũi tên chuyển qua lại mượt cho nhiều ảnh!) -->
+  <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card lightbox-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Đóng">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+        <button id="lbPrevBtn" class="slide-nav prev" type="button" aria-label="Ảnh trước">‹</button>
+        <button id="lbNextBtn" class="slide-nav next" type="button" aria-label="Ảnh sau">›</button>
+      </div>
+      <div class="lb-meta-row">
+        <span id="lightboxCounter" class="lb-counter">1 / 4</span>
+        <span id="lightboxTag" class="note-tag">Đáng yêu</span>
+      </div>
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxCaption"></p>
+      <div class="lightbox-secret" id="lightboxSecret"></div>
+      <button id="lightboxLoveBtn" class="btn btn-primary" type="button">💛 Thả sao & bong bóng cho bé!</button>
+    </div>
+  </div>
+
+  <!-- Modal Quà Bí Mật -->
+  <div id="secretModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card secret-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Đóng">✕</button>
+      <div class="secret-icon">🎁🍼✨</div>
+      <h3 id="secretModalTitle"></h3>
+      <p id="secretModalMessage"></p>
+      <button class="btn btn-primary" type="button" data-close-modal>Nhận quà yêu thương! 💛</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
